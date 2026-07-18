@@ -1,0 +1,33 @@
+# =============================================================================
+# terraform.tfvars.example — Jenkins EC2 Terraform Module
+#
+# Copy this file to terraform.tfvars and fill in your values:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# ⚠️  terraform.tfvars is in .gitignore — never commit it (it may contain IPs)
+# =============================================================================
+
+# AWS region where your VPC and EKS cluster live
+aws_region = "us-east-1"
+
+# Environment label applied to all resource tags
+environment = "dev"
+
+# VPC ID — get this from: aws ec2 describe-vpcs
+vpc_id = "vpc-xxxxxxxxxxxxxxxxx"
+
+# Public subnet ID inside the VPC above — Jenkins needs internet access
+subnet_id = "subnet-xxxxxxxxxxxxxxxxx"
+
+# Name of an existing EC2 key pair (create with: aws ec2 create-key-pair --key-name jenkins-key)
+key_name = "jenkins-key"
+
+# Instance type — t3.medium recommended (2 vCPU / 4 GB RAM)
+instance_type = "t3.medium"
+
+# EBS root volume size in GB
+volume_size = 30
+
+# Your IP address for SSH access — find yours at: https://checkip.amazonaws.com
+# Format: x.x.x.x/32  (the /32 means only your exact IP)
+allowed_ssh_cidr = "YOUR_IP_ADDRESS/32"
