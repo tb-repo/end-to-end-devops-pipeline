@@ -190,23 +190,4 @@ Security Checklist
 
  # Last updated: Sprint 1 by Config & Automation Lead
 
- 
----
 
-## File 3 of 6
-**Path:** `scripts/jenkins-ec2/iam/jenkins-trust-policy.json`
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowEC2Service",
-      "Effect": "Allow",
-      "Principal": {
-        "Service": "ec2.amazonaws.com"
-      },
-      "Action": "sts:AssumeRole"
-    }
-  ]
-}
