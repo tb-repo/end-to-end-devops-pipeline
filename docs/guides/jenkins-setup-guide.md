@@ -85,7 +85,7 @@ SUBNET_ID="subnet-xxxxxxxxxxxxxxxxx"   # Replace with your public subnet ID
 INSTANCE_ID=$(aws ec2 run-instances \
   --image-id "${AMI_ID}" \
   --count 1 \
-  --instance-type t3.medium \
+  --instance-type t3.small \
   --key-name jenkins-key \
   --security-group-ids "${SG_ID}" \
   --subnet-id "${SUBNET_ID}" \
@@ -175,10 +175,10 @@ sudo cat /var/log/user-data.log
 
 ## Cost Estimate
 Resource	Monthly
-EC2 t3.medium	~$30.00
+EC2 t3.small	~$16.00
 EBS 30 GB gp3	~$2.40
 Elastic IP (attached)	$0.00
-Sprint 1 total (2 weeks)	~$16
+Sprint 1 total (2 weeks)	~$9
 Stop the instance when not in use to save cost.
 
 Security Checklist

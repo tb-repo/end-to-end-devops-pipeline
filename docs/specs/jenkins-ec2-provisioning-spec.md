@@ -37,7 +37,7 @@ The server orchestrates the CI/CD pipeline for the voting application on AWS EKS
 
 | ID    | Requirement                                              | Priority |
 |-------|----------------------------------------------------------|----------|
-| NFR-1 | EC2 instance type: t3.medium (2 vCPU, 4 GB RAM)         | High     |
+| NFR-1 | EC2 instance type: t3.small (2 vCPU, 2 GB RAM)          | High     |
 | NFR-2 | EBS volume: 30 GB gp3                                    | High     |
 | NFR-3 | Amazon Linux 2023 AMI                                    | Medium   |
 | NFR-4 | Security groups with least-privilege access              | High     |
@@ -51,7 +51,7 @@ The server orchestrates the CI/CD pipeline for the voting application on AWS EKS
 
 | Parameter     | Value             | Rationale                                           |
 |---------------|-------------------|-----------------------------------------------------|
-| Instance Type | t3.medium         | 2 vCPU, 4 GB RAM — handles Jenkins + Docker builds  |
+| Instance Type | t3.small          | 2 vCPU, 2 GB RAM — handles Jenkins + Docker builds  |
 | AMI           | Amazon Linux 2023 | Native AWS integration, minimal footprint           |
 | EBS Volume    | 30 GB gp3         | Jenkins data, Docker images, build artifacts        |
 | Key Pair      | jenkins-key       | SSH access for troubleshooting                      |
@@ -130,7 +130,7 @@ See `scripts/jenkins-ec2/iam/` for full policy JSON files.
 
 ### Phase 2 — EC2 Provisioning (1 hr)
 - [ ] Get latest Amazon Linux 2023 AMI ID via SSM
-- [ ] Launch t3.medium with 30 GB gp3 EBS and user-data.sh
+- [ ] Launch t3.small with 30 GB gp3 EBS and user-data.sh
 - [ ] Associate Elastic IP
 - [ ] Verify SSH: `ssh -i jenkins-key.pem ec2-user@<EIP>`
 

@@ -5,7 +5,7 @@
 variable "aws_region" {
   description = "AWS region to deploy the Jenkins instance"
   type        = string
-  default     = "us-east-1"
+  default     = "ap-south-1"
 }
 
 variable "environment" {
@@ -33,7 +33,7 @@ variable "key_name" {
 variable "instance_type" {
   description = "EC2 instance type for Jenkins server"
   type        = string
-  default     = "t3.medium"
+  default     = "t3.small"
 
   validation {
     condition     = contains(["t3.micro", "t3.small", "t3.medium", "t3.large"], var.instance_type)

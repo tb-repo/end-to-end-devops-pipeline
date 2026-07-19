@@ -32,7 +32,7 @@ dnf install -y jenkins
 mkdir -p /etc/systemd/system/jenkins.service.d
 cat > /etc/systemd/system/jenkins.service.d/override.conf << 'EOF'
 [Service]
-Environment="JAVA_OPTS=-Xmx2g -Xms512m -Djava.awt.headless=true"
+Environment="JAVA_OPTS=-Xmx1g -Xms256m -Djava.awt.headless=true"
 EOF
 
 systemctl daemon-reload
